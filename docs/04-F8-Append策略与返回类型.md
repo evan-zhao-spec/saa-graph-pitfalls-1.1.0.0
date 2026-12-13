@@ -6,7 +6,7 @@
 
 ## 2. 最小复现
 
-见 `src/test/java/io/github/evan_zhao_spec/saa/probes/AppendVsReplaceProbeTest.java`：
+见 [AppendVsReplaceProbeTest.java](../src/test/java/io/github/evan_zhao_spec/saa/probes/AppendVsReplaceProbeTest.java)：
 
 - `messages` 键配 `AppendStrategy`；
 - 初始 state 有 `m1`/`m2`；
@@ -39,7 +39,7 @@ Append channel 的合并语义是「事件流累加」。压缩属于状态重�
 
 ## 7. 示例代码
 
-见 `src/main/java/io/github/evan_zhao_spec/saa/examples/AppendVsReplaceExample.java`：用 `OverAllState.updateState` 演示两种返回值的差异，不依赖模型。
+见 [AppendVsReplaceExample.java](../src/main/java/io/github/evan_zhao_spec/saa/examples/AppendVsReplaceExample.java)：用 `OverAllState.updateState` 演示两种返回值的差异，不依赖模型。
 
 ## 8. 守卫测试
 

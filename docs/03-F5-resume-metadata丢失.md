@@ -6,7 +6,7 @@
 
 ## 2. 最小复现
 
-见 `src/test/java/io/github/evan_zhao_spec/saa/probes/ResumeMetadataProbeTest.java`：
+见 [ResumeMetadataProbeTest.java](../src/test/java/io/github/evan_zhao_spec/saa/probes/ResumeMetadataProbeTest.java)：
 
 - 源 config 带 `traceTag = synthetic-tag`；
 - 框架常用的 resume 路径是 `RunnableConfig.builder(config).addStateUpdate(...).build()`；
@@ -40,7 +40,7 @@ metadata 不属于 `OverAllState`，不写入状态快照；恢复链路只保�
 
 ## 7. 示例代码
 
-见 `src/main/java/io/github/evan_zhao_spec/saa/examples/ResumeMetadataExample.java`：展示 `builder(source)` 保留 metadata，以及把关键字段写入 state 的落地方式。
+见 [ResumeMetadataExample.java](../src/main/java/io/github/evan_zhao_spec/saa/examples/ResumeMetadataExample.java)：展示 `builder(source)` 保留 metadata，以及把关键字段写入 state 的落地方式。
 
 ## 8. 守卫测试
 

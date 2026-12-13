@@ -8,7 +8,7 @@ Hook 只在 `ReactAgent.initGraph()` 内注册为图节点。`FlowAgent` 用 `Fl
 
 ## 2. 最小复现
 
-见 `src/test/java/io/github/evan_zhao_spec/saa/probes/HookScopeProbeTest.java`：
+见 [HookScopeProbeTest.java](../src/test/java/io/github/evan_zhao_spec/saa/probes/HookScopeProbeTest.java)：
 
 - `HookPositions` 注解和 `Hook.getHookPositions()` 决定 Hook 落在 `BEFORE_AGENT` / `AFTER_AGENT` / `BEFORE_MODEL` / `AFTER_MODEL`；
 - `ReactAgent` 源码在 `initGraph()` 中按位置把 Hook 加入自己的 `StateGraph`；
@@ -46,7 +46,7 @@ Hook 的生命周期是 ReactAgent 内部图的一部分。FlowAgent 负责跨 A
 
 ## 7. 示例代码
 
-见 `src/main/java/io/github/evan_zhao_spec/saa/examples/HookBoundaryExample.java`：用一个枚举展示四类 Hook 位置，并说明 Flow 层需要显式节点。
+见 [HookBoundaryExample.java](../src/main/java/io/github/evan_zhao_spec/saa/examples/HookBoundaryExample.java)：用一个枚举展示四类 Hook 位置，并说明 Flow 层需要显式节点。
 
 ## 8. 守卫测试
 

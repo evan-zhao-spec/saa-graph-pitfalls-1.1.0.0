@@ -6,7 +6,7 @@
 
 ## 2. 最小复现
 
-见 `src/test/java/io/github/evan_zhao_spec/saa/probes/CompileConfigIsolationProbeTest.java`：
+见 [CompileConfigIsolationProbeTest.java](../src/test/java/io/github/evan_zhao_spec/saa/probes/CompileConfigIsolationProbeTest.java)：
 
 - `base = CompileConfig.builder().build()`；
 - `left = CompileConfig.builder(base).withLifecycleListener(leftListener).build()`；
@@ -42,7 +42,7 @@ Builder 看起来提供「从现有配置派生新配置」的隔离语义，但
 
 ## 7. 示例代码
 
-见 `src/main/java/io/github/evan_zhao_spec/saa/examples/CompileConfigExample.java`：用 `Supplier<CompileConfig>` 生成独立配置，避免共享基础对象。
+见 [CompileConfigExample.java](../src/main/java/io/github/evan_zhao_spec/saa/examples/CompileConfigExample.java)：用 `Supplier<CompileConfig>` 生成独立配置，避免共享基础对象。
 
 ## 8. 守卫测试
 
