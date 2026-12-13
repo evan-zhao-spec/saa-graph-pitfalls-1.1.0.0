@@ -52,8 +52,8 @@ mvn test
 
 源码位置：
 
-- 示例：`src/main/java/io/github/evan_zhao_spec/saa/examples/`
-- 探针：`src/test/java/io/github/evan_zhao_spec/saa/probes/`
+- 示例：[`src/main/java/io/github/evan_zhao_spec/saa/examples/`](src/main/java/io/github/evan_zhao_spec/saa/examples/)
+- 探针：[`src/test/java/io/github/evan_zhao_spec/saa/probes/`](src/test/java/io/github/evan_zhao_spec/saa/probes/)
 
 ## 版本
 
