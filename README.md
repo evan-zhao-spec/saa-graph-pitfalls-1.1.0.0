@@ -19,6 +19,10 @@
 | F5 | resume metadata 丢失 | 缺陷 | [docs/03](docs/03-F5-resume-metadata丢失.md) | [ResumeMetadataProbeTest](src/test/java/io/github/evan_zhao_spec/saa/probes/ResumeMetadataProbeTest.java) |
 | F8 | Append 策略与压缩返回类型 | 缺陷 | [docs/04](docs/04-F8-Append策略与返回类型.md) | [AppendVsReplaceProbeTest](src/test/java/io/github/evan_zhao_spec/saa/probes/AppendVsReplaceProbeTest.java) |
 | F13 | Hook 覆盖范围 | 边界 | [docs/05](docs/05-F13-Hook覆盖范围.md) | [HookScopeProbeTest](src/test/java/io/github/evan_zhao_spec/saa/probes/HookScopeProbeTest.java) |
+| F2 | 双序列化配置默认值漂移 | 缺陷 | [docs/07](docs/07-F2-双序列化配置默认值漂移.md) | [SerializerDriftProbeTest](src/test/java/io/github/evan_zhao_spec/saa/probes/SerializerDriftProbeTest.java) |
+| F7 | `ReplaceStrategy` 跨轮不清零 | 边界 | [docs/08](docs/08-F7-ReplaceStrategy跨轮不清零.md) | [RoundScopedResetProbeTest](src/test/java/io/github/evan_zhao_spec/saa/probes/RoundScopedResetProbeTest.java) |
+| F12 | 序列化容器类型敏感 | 边界 | [docs/09](docs/09-F12-序列化容器类型敏感.md) | [ContainerTypeProbeTest](src/test/java/io/github/evan_zhao_spec/saa/probes/ContainerTypeProbeTest.java) |
+| F6 | 取消与暂停不投递终态事件 | 边界 | [docs/10](docs/10-F6-取消与暂停不投递终态事件.md) | [InterruptLifecycleProbeTest](src/test/java/io/github/evan_zhao_spec/saa/probes/InterruptLifecycleProbeTest.java) |
 
 分类口径见 [docs/00](docs/00-分类口径-缺陷与边界.md)。
 
@@ -33,6 +37,10 @@ SAA 2.x 对照验证见 [docs/06](docs/06-SAA-2.x版本验证.md)：在 `2.1.0.1
 | F5 metadata 组装语义 | `STATE_UPDATE` 常量缺失 | 存在 | 存在至 1.1.2.3 |
 | F8 Append 覆盖入口 | `ReplaceAllWith` 分支缺失 | 存在 | 存在至 1.1.2.3 |
 | F13 FlowAgent Hook 边界 | agent-framework 无对应本地版本 | 无 hooks 字段，观察成立 | 1.1.2.x 已有 hooks 字段并传入配置 |
+| F2 序列化默认值漂移 | `DefaultTyping` 路径不同 | 退化成立 | 2.x 仍保留 default typing |
+| F7 跨轮不清零 | partial update 语义相同 | 成立 | 2.x 仍为 partial update |
+| F12 容器类型敏感 | 未见同探针 | 成立 | 2.x 仍保留 default typing |
+| F6 取消/暂停终态 | 未见同探针 | 暂停出口无 END 回调 | 2.0.3/2.1.0 源码仍不经过 END |
 
 | 条目 | 2.0.3.0 | 2.1.0.1 |
 |---|---|---|
