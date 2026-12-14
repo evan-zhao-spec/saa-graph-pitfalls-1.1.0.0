@@ -15,7 +15,7 @@
 
 ## 3. 源码/版本依据
 
-SAA Graph 1.1.0.0 的 `CompileConfig(CompileConfig config)`：
+SAA Graph 1.1.0.0 的 `CompileConfig(CompileConfig config)`（`CompileConfig.java:331/334`）：
 
 ```java
 this.lifecycleListeners = config.lifecycleListeners;
@@ -23,6 +23,16 @@ this.store = config.store;
 ```
 
 其余字段多为值或不可变集合；这两处是引用共享。
+
+污染链路：
+
+```text
+base.lifecycleListeners 队列
+  → builder(base) 只复制引用
+  → left/right 的 lifecycleListeners 指向同一队列
+  → left.addListener(L) / right.addListener(R)
+  → left 和 right 同时看到 L、R
+```
 
 ## 4. 原理
 
@@ -43,6 +53,15 @@ Builder 看起来提供「从现有配置派生新配置」的隔离语义，但
 ## 7. 示例代码
 
 见 [CompileConfigExample.java](../src/main/java/io/github/evan_zhao_spec/saa/examples/CompileConfigExample.java)：用 `Supplier<CompileConfig>` 生成独立配置，避免共享基础对象。
+
+修复装配：
+
+```java
+Supplier<CompileConfig> factory = CompileConfigExample.isolatedFactory();
+CompileConfig left = factory.get();
+CompileConfig right = factory.get();
+// left/right 各自新建 LinkedBlockingDeque，互不污染。
+```
 
 ## 8. 守卫测试
 

@@ -20,9 +20,23 @@ Hook 只在 `ReactAgent.initGraph()` 内注册为图节点。`FlowAgent` 用 `Fl
 
 SAA Agent Framework 1.1.0.0（版本边界很重要）：
 
-- `Hook.getHookPositions()` 读取 `@HookPositions`，并按 `AgentHook` / `ModelHook` 给默认值；
-- `ReactAgent.initGraph()` 按四个位置过滤 Hook、添加节点并连边；
-- `FlowAgent.initGraph()` 委托 `FlowGraphBuilder`；`FlowGraphBuildingStrategy.addSubAgentNode(...)` 把子 Agent 作为节点加入父图。
+- `Hook.java:52/59`：`getHookPositions()` 读取 `@HookPositions`，默认 `AgentHook` 为 `BEFORE_AGENT`/`AFTER_AGENT`。
+- `ReactAgent.java:254`：`initGraph()` 按四个 HookPosition 把 Hook 加入自己的图。
+- `FlowAgent.java:31`：1.1.0.0 的 `FlowAgent` 没有 hooks 字段。
+- `FlowGraphBuildingStrategy.java:142`：`addSubAgentNode(...)` 把子 Agent 作为父图节点挂入，不重放子 Agent 的 Hook 节点。
+
+覆盖链路：
+
+```text
+ReactAgent + Hook(BEFORE_MODEL)
+  → ReactAgent.initGraph() 注册 Hook 节点
+  → Hook 在该 Agent 内触发
+
+FlowAgent + 子 ReactAgent(Hook)
+  → FlowGraphBuildingStrategy.addSubAgentNode(subAgent, graph)
+  → 父图只看到子 Agent 节点
+  → 子 Agent Hook 不自动成为父图节点
+```
 - 抽样中 `1.1.2.x` 的 `FlowAgent` 已有 `hooks` 字段并传入 `FlowGraphBuilder.FlowGraphConfig`，因此本条不能外推为 1.x 通用。
 
 ## 4. 原理
@@ -54,7 +68,7 @@ Hook 的生命周期是 ReactAgent 内部图的一部分。FlowAgent 负责跨 A
 
 1. 自定义 Hook 的位置来自 `@HookPositions`；
 2. `FlowAgent` 类没有 hooks 字段；
-3. `ReactAgent` 的可访问字段中没有 hooks 字段，但 `Builder` 有 hooks 字段，符合「Hook 属于 ReactAgent 构建期」的边界。
+3. `ReactAgent` 内部持有私有 `hooks` 列表，`Builder` 负责收集 hooks；Hook 注册发生在 `ReactAgent.initGraph()` 内，符合「Hook 属于 ReactAgent 构建期」的边界。
 
 ## 9. 退役/升级检查
 

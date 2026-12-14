@@ -6,7 +6,8 @@
 mvn test -DtrimStackTrace=false
 ```
 
-预期：12 例，2 个预期失败。
+预期：11 例，3 个预期失败。
 
 - `KeyStrategyProbeTest.withoutParentDeclarationLastSubgraphWins`：2.1.0.1 保留首个声明，不再复现 1.1.0.0 的末位覆盖。
+- `KeyStrategyProbeTest.earlierSubgraphUniqueKeyStrategyIsDropped`：2.1.0.1 保留靠前子图独有键，不再复现 1.1.0.0 的整表丢失。
 - `HookScopeProbeTest.flowAgentDoesNotDeclareHookField`：2.1.0.1 的 `FlowAgent` 已有 hooks 字段。

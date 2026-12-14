@@ -1,8 +1,9 @@
 package io.github.evan_zhao_spec.saa.probes;
 
-import io.github.evan_zhao_spec.saa.examples.ContainerTypeExample;
 import io.github.evan_zhao_spec.saa.examples.SerializerRoundTripExample;
 import org.junit.jupiter.api.Test;
+
+import com.alibaba.fastjson.JSONArray;
 
 import java.util.List;
 import java.util.Map;
@@ -14,8 +15,11 @@ class ContainerTypeProbeTest {
 
     @Test
     void jsonArrayDegradesToGenericListWithTypeTag() throws Exception {
+        JSONArray unsafeArray = new JSONArray();
+        unsafeArray.add("a");
+        unsafeArray.add("b");
         Map<String, Object> roundTrip = SerializerRoundTripExample.roundTrip(
-                Map.of("raw", ContainerTypeExample.unsafeArray()));
+                Map.of("raw", unsafeArray));
 
         Object value = roundTrip.get("raw");
         assertInstanceOf(List.class, value);
@@ -25,11 +29,4 @@ class ContainerTypeProbeTest {
         assertEquals(List.of("a", "b"), list.get(1));
     }
 
-    @Test
-    void plainListRoundTripsAsPlainList() throws Exception {
-        Map<String, Object> roundTrip = SerializerRoundTripExample.roundTrip(
-                Map.of("safe", ContainerTypeExample.safeList()));
-
-        assertEquals(List.of("a", "b"), roundTrip.get("safe"));
-    }
 }

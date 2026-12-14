@@ -40,7 +40,8 @@ class HookScopeProbeTest {
     }
 
     @Test
-    void reactAgentSourceRegistersHooksByPosition() throws Exception {
+    void reactAgentOwnsPrivateHooksAndBuilderCarriesThem() throws Exception {
+        assertTrue(hasDeclaredField(ReactAgent.class, "hooks"));
         assertEquals(0, publicFieldCount(ReactAgent.class, "hooks"));
         assertTrue(hasDeclaredField(Builder.class, "hooks"));
     }
